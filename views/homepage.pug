@@ -1,0 +1,31 @@
+doctype html
+html
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    header
+      h1 Integrating With HubSpot I Practicum — Pets
+      a(href="/update-cobj") Add to this table
+    main
+      if pets && pets.length
+        table
+          thead
+            tr
+              th Name
+              th Age
+              th Type
+          tbody
+            each pet in pets
+              tr
+                td= pet.properties.name
+                td= pet.properties.age
+                td= pet.properties.type
+      else
+        p No pets found. Click "Add to this table" to create one.
+    footer
+      p &copy; Practicum
+
+
